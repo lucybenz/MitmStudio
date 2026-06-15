@@ -1,0 +1,27 @@
+<Window x:Class="MitmStudio.App.ExternalHookWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="External Response Hook" Height="360" Width="720" MinHeight="300" MinWidth="560"
+        WindowStartupLocation="CenterOwner" Background="#F5F6F8">
+    <DockPanel Margin="12">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Cancel" Width="88" Height="30" IsCancel="True" />
+            <Button Content="Apply" Width="88" Height="30" Margin="8,0,0,0" IsDefault="True" Click="ApplyButton_Click" />
+        </StackPanel>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="8" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="8" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <CheckBox x:Name="EnabledBox" Content="Enable external response hook" FontWeight="SemiBold" />
+            <TextBlock Grid.Row="2" Text="PowerShell command. MitmStudio writes flow JSON to stdin. Request hooks may return Drop, Method, Url, RequestHeaders, RequestBody. Response hooks may return StatusCode, StatusText, ResponseHeaders, ResponseBody."
+                       TextWrapping="Wrap" Foreground="#454B56" />
+            <TextBox x:Name="CommandBox" Grid.Row="4" AcceptsReturn="True" FontFamily="Consolas" FontSize="13"
+                     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" />
+        </Grid>
+    </DockPanel>
+</Window>

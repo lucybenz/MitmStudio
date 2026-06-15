@@ -1,0 +1,202 @@
+<Window x:Class="MitmStudio.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="MitmStudio" Height="820" Width="1280" MinHeight="680" MinWidth="1080"
+        Background="#F5F6F8">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="#20242C" Padding="12">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="10" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="MitmStudio" Foreground="White" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,18,0" />
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,14,0">
+                    <TextBlock Text="Port" Foreground="#C9CDD4" VerticalAlignment="Center" Margin="0,0,6,0" />
+                    <TextBox x:Name="PortBox" Width="72" Height="28" Text="8888" VerticalContentAlignment="Center" />
+                    <CheckBox x:Name="DecryptSslBox" Content="HTTPS MITM" Foreground="#C9CDD4" IsChecked="True" Margin="12,0,0,0" VerticalAlignment="Center" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="StartStopButton" Content="Start" Width="86" Height="30" Click="StartStopButton_Click" />
+                    <ToggleButton x:Name="PauseButton" Content="Pause" Width="86" Height="30" Margin="8,0,0,0" Checked="PauseButton_Checked" Unchecked="PauseButton_Unchecked" />
+                    <Button Content="Trust CA" Width="86" Height="30" Margin="8,0,0,0" Click="TrustCaButton_Click" />
+                    <Button Content="Clear" Width="72" Height="30" Margin="8,0,0,0" Click="ClearButton_Click" />
+                    <Button Content="Open" Width="72" Height="30" Margin="8,0,0,0" Click="OpenProjectButton_Click" />
+                    <Button Content="Save" Width="72" Height="30" Margin="8,0,0,0" Click="SaveProjectButton_Click" />
+                    <Button Content="Export HAR" Width="94" Height="30" Margin="8,0,0,0" Click="ExportHarButton_Click" />
+                    <Button Content="Export CSV" Width="94" Height="30" Margin="8,0,0,0" Click="ExportCsvButton_Click" />
+                    <Button Content="Stats" Width="72" Height="30" Margin="8,0,0,0" Click="StatsButton_Click" />
+                    <Button Content="WS" Width="56" Height="30" Margin="8,0,0,0" Click="WebSocketsButton_Click" />
+                    <Button Content="Find" Width="64" Height="30" Margin="8,0,0,0" Click="FindButton_Click" />
+                    <Button Content="Save Body" Width="88" Height="30" Margin="8,0,0,0" Click="SaveBodyButton_Click" />
+                    <Button Content="Pretty JSON" Width="96" Height="30" Margin="8,0,0,0" Click="PrettyJsonButton_Click" />
+                    <Button Content="Copy cURL" Width="90" Height="30" Margin="8,0,0,0" Click="CopyCurlButton_Click" />
+                    <Button Content="Replay" Width="76" Height="30" Margin="8,0,0,0" Click="ReplayButton_Click" />
+                    <Button Content="Edit Replay" Width="94" Height="30" Margin="8,0,0,0" Click="EditReplayButton_Click" />
+                    <Button Content="Replay Hist" Width="94" Height="30" Margin="8,0,0,0" Click="ReplayHistoryButton_Click" />
+                    <Button Content="Composer" Width="88" Height="30" Margin="8,0,0,0" Click="ComposerButton_Click" />
+                    <Button Content="Breakpoints" Width="98" Height="30" Margin="8,0,0,0" Click="BreakpointsButton_Click" />
+                    <Button Content="Resp BP" Width="82" Height="30" Margin="8,0,0,0" Click="ResponseBreakpointsButton_Click" />
+                    <Button Content="SSL Rules" Width="86" Height="30" Margin="8,0,0,0" Click="SslRulesButton_Click" />
+                    <Button Content="Upstream" Width="86" Height="30" Margin="8,0,0,0" Click="UpstreamButton_Click" />
+                    <Button Content="Rewrite" Width="82" Height="30" Margin="8,0,0,0" Click="RewriteButton_Click" />
+                    <Button Content="Req Hook" Width="84" Height="30" Margin="8,0,0,0" Click="RequestHookButton_Click" />
+                    <Button Content="Res Hook" Width="84" Height="30" Margin="8,0,0,0" Click="ResponseHookButton_Click" />
+                    <Button Content="Plugins" Width="78" Height="30" Margin="8,0,0,0" Click="PluginsButton_Click" />
+                    <Button Content="Hook Logs" Width="88" Height="30" Margin="8,0,0,0" Click="PluginLogsButton_Click" />
+                    <Button Content="System On" Width="88" Height="30" Margin="8,0,0,0" Click="SystemProxyOnButton_Click" />
+                    <Button Content="System Off" Width="88" Height="30" Margin="8,0,0,0" Click="SystemProxyOffButton_Click" />
+                </StackPanel>
+
+                <TextBlock Grid.Column="3" Text="Proxy: 127.0.0.1:8888" Foreground="#C9CDD4" VerticalAlignment="Center" />
+
+                <StackPanel Grid.Row="2" Grid.ColumnSpan="4" Orientation="Horizontal">
+                    <TextBlock Text="Filter" Foreground="#C9CDD4" VerticalAlignment="Center" Margin="0,0,6,0" />
+                    <TextBox x:Name="FilterBox" Width="360" Height="28" VerticalContentAlignment="Center" TextChanged="FilterBox_TextChanged"
+                             ToolTip="Examples: host:api.example.com method:POST status:500 body:error pinned replay https" />
+                    <TextBlock Text="Method" Foreground="#C9CDD4" VerticalAlignment="Center" Margin="14,0,6,0" />
+                    <ComboBox x:Name="MethodFilterBox" Width="96" Height="28" SelectionChanged="MethodFilterBox_SelectionChanged" SelectedIndex="0">
+                        <ComboBoxItem Content="All" />
+                        <ComboBoxItem Content="GET" />
+                        <ComboBoxItem Content="POST" />
+                        <ComboBoxItem Content="PUT" />
+                        <ComboBoxItem Content="PATCH" />
+                        <ComboBoxItem Content="DELETE" />
+                        <ComboBoxItem Content="CONNECT" />
+                    </ComboBox>
+                    <TextBlock Text="Status" Foreground="#C9CDD4" VerticalAlignment="Center" Margin="14,0,6,0" />
+                    <ComboBox x:Name="StatusFilterBox" Width="120" Height="28" SelectionChanged="StatusFilterBox_SelectionChanged" SelectedIndex="0">
+                        <ComboBoxItem Content="All" />
+                        <ComboBoxItem Content="2xx" />
+                        <ComboBoxItem Content="3xx" />
+                        <ComboBoxItem Content="4xx" />
+                        <ComboBoxItem Content="5xx" />
+                        <ComboBoxItem Content="Pending" />
+                    </ComboBox>
+                    <CheckBox x:Name="PinnedOnlyBox" Content="Pinned" Foreground="#C9CDD4" Margin="14,0,0,0" VerticalAlignment="Center"
+                              Checked="PinnedOnlyBox_Changed" Unchecked="PinnedOnlyBox_Changed" />
+                    <TextBlock x:Name="StatusText" Text="Ready. Configure clients manually after starting." Foreground="#C9CDD4"
+                               VerticalAlignment="Center" Margin="16,0,0,0" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border DockPanel.Dock="Bottom" Background="#FFFFFF" BorderBrush="#D6DAE0" BorderThickness="0,1,0,0" Padding="10,6">
+            <TextBlock x:Name="CaptureSummaryText" Text="0 sessions" Foreground="#454B56" />
+        </Border>
+
+        <Grid Margin="12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="2*" />
+                <RowDefinition Height="8" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <DataGrid x:Name="SessionsGrid"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      ItemsSource="{Binding SessionsView}"
+                      SelectedItem="{Binding SelectedSession, Mode=TwoWay}"
+                      GridLinesVisibility="Horizontal"
+                      HeadersVisibility="Column"
+                      Background="White"
+                      BorderBrush="#D6DAE0"
+                      BorderThickness="1">
+                <DataGrid.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="Copy URL" Click="CopyUrlMenuItem_Click" />
+                        <MenuItem Header="Copy cURL" Click="CopyCurlButton_Click" />
+                        <Separator />
+                        <MenuItem Header="Copy Request Headers" Click="CopyRequestHeadersMenuItem_Click" />
+                        <MenuItem Header="Copy Response Headers" Click="CopyResponseHeadersMenuItem_Click" />
+                        <MenuItem Header="Save Response Body" Click="SaveBodyButton_Click" />
+                        <MenuItem Header="Pretty JSON Body" Click="PrettyJsonButton_Click" />
+                        <Separator />
+                        <MenuItem Header="Toggle Pin" Click="TogglePinMenuItem_Click" />
+                        <MenuItem Header="Edit Note" Click="EditNoteMenuItem_Click" />
+                        <Separator />
+                        <MenuItem Header="Create Response Header Rule" Click="CreateResponseHeaderRuleMenuItem_Click" />
+                        <MenuItem Header="Create Response Body Replace Rule" Click="CreateResponseBodyRuleMenuItem_Click" />
+                        <Separator />
+                        <MenuItem Header="Replay Request" Click="ReplayButton_Click" />
+                        <MenuItem Header="Edit and Replay" Click="EditReplayButton_Click" />
+                    </ContextMenu>
+                </DataGrid.ContextMenu>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="#" Binding="{Binding Id}" Width="60" />
+                    <DataGridTextColumn Header="Pin" Binding="{Binding PinText}" Width="48" />
+                    <DataGridTextColumn Header="Time" Binding="{Binding Time}" Width="110" />
+                    <DataGridTextColumn Header="Proto" Binding="{Binding Scheme}" Width="70" />
+                    <DataGridTextColumn Header="Method" Binding="{Binding Method}" Width="80" />
+                    <DataGridTextColumn Header="Status" Binding="{Binding StatusCode}" Width="80" />
+                    <DataGridTextColumn Header="Duration" Binding="{Binding DurationMs}" Width="110" />
+                    <DataGridTextColumn Header="Size" Binding="{Binding Size}" Width="90" />
+                    <DataGridTextColumn Header="Source" Binding="{Binding Source}" Width="80" />
+                    <DataGridTextColumn Header="Host" Binding="{Binding Host}" Width="220" />
+                    <DataGridTextColumn Header="Note" Binding="{Binding Note}" Width="160" />
+                    <DataGridTextColumn Header="URL" Binding="{Binding Url}" Width="*" />
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <GridSplitter Grid.Row="1" Height="8" HorizontalAlignment="Stretch" Background="#D6DAE0" />
+
+            <TabControl Grid.Row="2" Background="White" BorderBrush="#D6DAE0">
+                <TabItem Header="Overview">
+                    <Grid Margin="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Method" FontWeight="SemiBold" />
+                        <TextBlock Grid.Column="1" Text="{Binding SelectedSession.Method}" />
+                        <TextBlock Grid.Row="1" Text="URL" FontWeight="SemiBold" Margin="0,8,0,0" />
+                        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding SelectedSession.Url}" IsReadOnly="True" BorderThickness="0" Background="Transparent" Margin="0,4,0,0" />
+                        <TextBlock Grid.Row="2" Text="Status" FontWeight="SemiBold" Margin="0,8,0,0" />
+                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SelectedSession.StatusText}" Margin="0,8,0,0" />
+                        <TextBlock Grid.Row="3" Text="Duration" FontWeight="SemiBold" Margin="0,8,0,0" />
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding SelectedSession.DurationMs}" Margin="0,8,0,0" />
+                        <TextBlock Grid.Row="4" Text="Size" FontWeight="SemiBold" Margin="0,8,0,0" />
+                        <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding SelectedSession.Size}" Margin="0,8,0,0" />
+                    </Grid>
+                </TabItem>
+                <TabItem Header="Request Headers">
+                    <TextBox Text="{Binding SelectedSession.RequestHeaders}" IsReadOnly="True" TextWrapping="NoWrap"
+                             FontFamily="Consolas" FontSize="13" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" />
+                </TabItem>
+                <TabItem Header="Request Body">
+                    <TextBox Text="{Binding SelectedSession.RequestBody}" IsReadOnly="True" TextWrapping="NoWrap"
+                             FontFamily="Consolas" FontSize="13" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" />
+                </TabItem>
+                <TabItem Header="Response Headers">
+                    <TextBox Text="{Binding SelectedSession.ResponseHeaders}" IsReadOnly="True" TextWrapping="NoWrap"
+                             FontFamily="Consolas" FontSize="13" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" />
+                </TabItem>
+                <TabItem Header="Response Body">
+                    <TextBox Text="{Binding SelectedSession.ResponseBody}" IsReadOnly="True" TextWrapping="NoWrap"
+                             FontFamily="Consolas" FontSize="13" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" />
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </DockPanel>
+</Window>

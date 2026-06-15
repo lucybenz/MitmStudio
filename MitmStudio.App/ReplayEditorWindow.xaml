@@ -1,0 +1,62 @@
+<Window x:Class="MitmStudio.App.ReplayEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Editable Replay" Height="640" Width="920" MinHeight="520" MinWidth="760"
+        WindowStartupLocation="CenterOwner" Background="#F5F6F8">
+    <DockPanel Margin="12">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Cancel" Width="88" Height="30" IsCancel="True" />
+            <Button Content="Send" Width="88" Height="30" Margin="8,0,0,0" IsDefault="True" Click="SendButton_Click" />
+        </StackPanel>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="10" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="118" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Text="Method" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <ComboBox x:Name="MethodBox" Grid.Column="1" Width="140" HorizontalAlignment="Left" Height="30" SelectedValue="{Binding Method}" SelectedValuePath="Content">
+                <ComboBoxItem Content="GET" />
+                <ComboBoxItem Content="POST" />
+                <ComboBoxItem Content="PUT" />
+                <ComboBoxItem Content="PATCH" />
+                <ComboBoxItem Content="DELETE" />
+                <ComboBoxItem Content="HEAD" />
+                <ComboBoxItem Content="OPTIONS" />
+            </ComboBox>
+
+            <TextBlock Grid.Row="1" />
+
+            <Grid Grid.Row="2" Grid.ColumnSpan="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="8" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="8" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="118" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="URL" FontWeight="SemiBold" VerticalAlignment="Center" />
+                <TextBox x:Name="UrlBox" Grid.Column="1" Height="30" Text="{Binding Url, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center" />
+
+                <TextBlock Grid.Row="2" Text="Headers" FontWeight="SemiBold" />
+                <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Headers, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True"
+                         FontFamily="Consolas" FontSize="13" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" />
+
+                <TextBlock Grid.Row="4" Text="Body" FontWeight="SemiBold" />
+                <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding Body, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True"
+                         FontFamily="Consolas" FontSize="13" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" />
+            </Grid>
+        </Grid>
+    </DockPanel>
+</Window>

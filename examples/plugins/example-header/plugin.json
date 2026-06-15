@@ -1,0 +1,7 @@
+{
+  "id": "example-header",
+  "name": "Example Header Plugin",
+  "enabled": false,
+  "requestHook": ".\\request.ps1",
+  "responseHook": ".\\response.ps1"
+}
